@@ -10,7 +10,7 @@ import time_machine
 from app import clock
 from app.pipeline import Pipeline
 from app.providers import seed
-from app.providers.base import Fetched, ProviderChain
+from app.providers.base import Fetched, ProviderChain, Unavailable
 from app.providers.http import HttpSource
 from app.providers.live import LiveSources
 from app.providers.nse import WARM_UP_URL, Nse
@@ -135,7 +135,7 @@ async def test_nse_stops_asking_after_the_page_is_refused(auto):
         home = router.get(WARM_UP_URL).mock(httpx.Response(403))
         n = Nse()
         for call in (n.indices, n.gift, n.futures, n.cash_flows, n.expiries):
-            with pytest.raises(Exception):
+            with pytest.raises((httpx.HTTPStatusError, Unavailable)):
                 await call()
         assert home.call_count == 1
 
