@@ -130,6 +130,17 @@ async def test_nse_rewarms_once_on_403(auto):
 
 
 @time_machine.travel(SUNDAY, tick=False)
+async def test_nse_stops_asking_after_the_page_is_refused(auto):
+    with respx.mock(assert_all_called=False) as router:
+        home = router.get(WARM_UP_URL).mock(httpx.Response(403))
+        n = Nse()
+        for call in (n.indices, n.gift, n.futures, n.cash_flows, n.expiries):
+            with pytest.raises(Exception):
+                await call()
+        assert home.call_count == 1
+
+
+@time_machine.travel(SUNDAY, tick=False)
 async def test_nse_parallel_callers_share_one_warm_up(auto):
     import asyncio
 

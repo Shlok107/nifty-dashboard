@@ -6,6 +6,7 @@ import asyncio
 import csv
 import io
 import json
+import time as monotonic
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from typing import Any
@@ -21,6 +22,7 @@ from .http import HttpSource
 WARM_UP_URL = "https://www.nseindia.com/option-chain"  # the bare home page answers 403 to anything but a browser
 ARCHIVES = "https://archives.nseindia.com/content/nsccl/fao_participant_oi_{:%d%m%Y}.csv"
 TRUSTED = ("nseindia.com", "nseindia.in")
+REFUSED_PAUSE = 600  # seconds without asking again after NSE turns this network away
 
 
 def num(value: Any) -> float | None:
@@ -155,11 +157,14 @@ class Nse:
         self.base: str | None = None
         self._warming = asyncio.Lock()
         self._generation = 0
+        self._refused_until = 0.0
 
     async def _warm_up(self, used: int = 0) -> int:
         """The option-chain page sets the cookies that the JSON endpoints ask for. Parallel callers share one warm-up:
         only a caller whose cookies (`used`) are still the newest ones fetches again."""
         async with self._warming:
+            if monotonic.monotonic() < self._refused_until:
+                raise Unavailable("NSE refused this network a moment ago")
             if self._generation <= used:
                 await self._open_page()
                 self._generation += 1
@@ -169,6 +174,8 @@ class Nse:
         r = await self.src.fetch(WARM_UP_URL)
         if r.url.host.removeprefix("www.") not in TRUSTED:
             raise Unavailable(f"NSE redirected to an unknown host: {r.url.host}")
+        if r.status_code in (401, 403):  # a blocked network: asking again for every data group only adds load
+            self._refused_until = monotonic.monotonic() + REFUSED_PAUSE
         r.raise_for_status()
         self.base = f"https://{r.url.host}/"
 
