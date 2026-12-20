@@ -1,8 +1,9 @@
 import json
-from datetime import date
+from datetime import date, datetime
 
+from app import clock
 from app.pipeline import Pipeline
-from app.publish import publish, restore_history, save_history
+from app.publish import pause, publish, restore_history, save_history
 from app.store import Store
 
 
@@ -30,3 +31,11 @@ def test_history_survives_a_lost_cache(tmp_path):
     assert dump.read_text(encoding="utf-8") == first  # no change, so nothing to commit
     restore_history(new / "history.db", dump)
     assert Store(new).recent("close", 5) == [25728.55]
+
+
+def test_pace():
+    def at(day, hour, minute):
+        return pause(datetime(2026, 12, day, hour, minute, tzinfo=clock.IST))
+
+    assert [at(21, 8, 44), at(21, 8, 45), at(21, 15, 49), at(21, 15, 50)] == ["wait-14", "wait-4", "wait-4", "wait-14"]
+    assert [at(20, 11, 0), at(25, 11, 0)] == ["wait-14", "wait-14"]  # Sunday, Christmas

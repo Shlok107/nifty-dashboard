@@ -2,26 +2,28 @@
 name: Publish dashboard
 
 on:
-  schedule: # UTC. GitHub may start these late or skip one.
-    - cron: "18,48 * * * *" # every 30 minutes, all week
-    - cron: "3,33 3-10 * * 1-5" # plus two more per hour from 08:33 to 16:03 IST
+  schedule: # only a backup that restarts the chain if it ever breaks (see the job "next")
+    - cron: "18,48 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write # commits history.sql
-  actions: write # keeps the schedule switched on
+  actions: write # starts the next run
   pages: write
   id-token: write
 
-concurrency:
+concurrency: # one chain only: a newer run replaces the waiting one
   group: publish
+  cancel-in-progress: true
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      pause: ${{ steps.pace.outputs.pause }}
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -64,11 +66,16 @@ jobs:
           python -m app.publish ../site
         env:
           BRIEF_ENABLED: "false" # the email has its own workflow
-          POLL_OPEN_SECONDS: "900"
-          POLL_EXTENDED_SECONDS: "1800"
+          POLL_OPEN_SECONDS: "300"
+          POLL_EXTENDED_SECONDS: "900"
+          POLL_CLOSED_SECONDS: "900"
           INDIA_10Y_YIELD: ${{ vars.INDIA_10Y_YIELD }}
           UPSTOX_ACCESS_TOKEN: ${{ secrets.UPSTOX_ACCESS_TOKEN }}
 
+      - name: Pace of the next update
+        id: pace
+        working-directory: backend
+        run: python -m app.publish --pace >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
@@ -86,7 +93,18 @@ jobs:
             git commit -qm "Daily history"
             git pull -q --rebase && git push -q
           fi
-      - name: Stop GitHub from pausing the schedule after 60 quiet days
-        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/publish.yml/enable"
+
+  # GitHub's own schedule can start late or not at all, so every run starts the next one.
+  # The pause is the environment's wait timer, which needs no running computer.
+  next:
+    needs: publish
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }} # also after a failure
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: ${{ needs.publish.outputs.pause || 'wait-4' }}
+      deployment: false
+    steps:
+      - run: gh workflow run publish.yml -R "$GITHUB_REPOSITORY" --ref main
         env:
           GH_TOKEN: ${{ github.token }}

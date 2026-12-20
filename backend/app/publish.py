@@ -1,4 +1,6 @@
-"""python -m app.publish OUT_DIR: build once and save every API answer as a file, for hosting without a server."""
+"""python -m app.publish OUT_DIR: build once and save every API answer as a file, for hosting without a server.
+
+python -m app.publish --pace: print how long to wait before the next update."""
 
 import asyncio
 import logging
@@ -6,11 +8,14 @@ import sqlite3
 import sys
 import time
 from contextlib import closing
+from datetime import datetime, timedelta
+from datetime import time as clock_time
 from pathlib import Path
 from typing import get_args
 
 import httpx
 
+from . import clock
 from .cache import atomic_write
 from .main import app
 from .pipeline import Pipeline
@@ -21,6 +26,13 @@ from .settings import BASE_DIR, get_settings
 from .store import Store
 
 HISTORY = BASE_DIR.parent.parent / "history.sql"  # committed, so the daily rows outlive the CI cache
+
+
+def pause(now: datetime) -> str:
+    """The GitHub environment whose wait timer (in minutes) sets the gap before the next update."""
+    soon = now + timedelta(minutes=15)  # a long wait must not run into the pre-open session
+    busy = clock.is_trading_day(now.date()) and soon.time() >= clock.PRE_OPEN and now.time() < clock_time(15, 50)
+    return "wait-4" if busy else "wait-14"
 
 
 def restore_history(db: Path, dump: Path) -> None:
@@ -67,4 +79,7 @@ async def main(out: Path) -> None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
-    asyncio.run(main(Path(sys.argv[1])))
+    if sys.argv[1] == "--pace":
+        print(f"pause={pause(clock.now())}")
+    else:
+        asyncio.run(main(Path(sys.argv[1])))

@@ -12,8 +12,9 @@ A dashboard that keeps itself up to date, either on GitHub for free or on your o
 
 `.github/workflows/publish.yml` runs on GitHub's computers. It fetches the data, calculates everything, and publishes the result on GitHub Pages.
 
-- **How often:** about every 15 minutes from 08:30 to 16:00 IST on weekdays, and every 30 minutes otherwise. GitHub may start a run late or skip one.
-- **If updates stop:** the page itself relabels its data from Live to Cached and marks it stale, after 45 minutes in market hours or 90 minutes otherwise. Look at the **Actions** tab to see why.
+- **How often:** about every 5 to 6 minutes from 09:00 to 15:50 IST on trading days, and every 15 minutes otherwise. Each run starts the next one after a pause, because GitHub's own schedule is not punctual. The schedule stays as a backup that restarts the chain.
+- **In a copy of this repository:** create two environments under Settings, Environments: `wait-4` with a wait timer of 4 minutes and `wait-14` with 14.
+- **If updates stop:** the page itself relabels its data from Live to Cached and marks it stale, after 15 minutes in market hours or 45 minutes otherwise. Look at the **Actions** tab to see why.
 - **Refresh button:** loads the newest published data. It cannot start a new fetch.
 - **Run it now:** Actions, "Publish dashboard", "Run workflow".
 - **Turn it off:** Actions, "Publish dashboard", "…", "Disable workflow". To take the page down, use Settings, Pages, "Unpublish site".

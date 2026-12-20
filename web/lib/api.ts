@@ -79,7 +79,7 @@ export async function fetchOptions(expiry: string): Promise<OptionsModule> {
 export async function postRefresh(): Promise<{ ok: boolean; message: string }> {
   if (STATIC) {
     const published = (await get<Snapshot>("/api/snapshot.json")).generated_at_ist;
-    return { ok: true, message: `Newest data loaded, published ${asOf(published)}. In market hours it updates about every 15 minutes` };
+    return { ok: true, message: `Newest data loaded, published ${asOf(published)}. In market hours it updates about every 5 minutes` };
   }
   if (offline) return { ok: false, message: "No backend is running, so there is nothing to refresh" };
   const r = await fetch(`${API_BASE}/api/refresh`, { method: "POST" });
