@@ -31,8 +31,6 @@ jobs:
       NEXT_PUBLIC_DATA_MODE: static
       NEXT_PUBLIC_API_BASE: /${{ github.event.repository.name }}
     steps:
-      - if: github.event_name == 'push'
-        run: exit 1 # TEMPORARY: failure test
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
