@@ -1,0 +1,101 @@
+{
+ "note": "Invented sample headlines for offline mode. They are not real news.",
+ "items": [
+  {
+   "title": "[Sample] RBI policy committee reviews liquidity conditions",
+   "region": "India",
+   "source": "RBI",
+   "type": "Central bank",
+   "time_ist": "2026-12-18T08:00:00+05:30",
+   "link": null
+  },
+  {
+   "title": "[Sample] SEBI circular on index options margin framework",
+   "region": "India",
+   "source": "SEBI",
+   "type": "Regulation",
+   "time_ist": "2026-12-18T09:17:00+05:30",
+   "link": null
+  },
+  {
+   "title": "[Sample] GST Council to review rate reductions on consumer goods",
+   "region": "India",
+   "source": "PIB",
+   "type": "Fiscal",
+   "time_ist": "2026-12-18T10:34:00+05:30",
+   "link": null
+  },
+  {
+   "title": "[Sample] Nifty ends higher as banks and energy stocks gain",
+   "region": "India",
+   "source": "ET Markets",
+   "type": "Markets",
+   "time_ist": "2026-12-18T11:51:00+05:30",
+   "link": null
+  },
+  {
+   "title": "[Sample] Production-linked incentive scheme extended for electronics",
+   "region": "India",
+   "source": "PIB",
+   "type": "Policy",
+   "time_ist": "2026-12-18T12:08:00+05:30",
+   "link": null
+  },
+  {
+   "title": "[Sample] RBI announces variable rate repo auction to inject liquidity",
+   "region": "India",
+   "source": "RBI",
+   "type": "Liquidity",
+   "time_ist": "2026-12-18T13:25:00+05:30",
+   "link": null
+  },
+  {
+   "title": "[Sample] Federal Reserve issues FOMC statement",
+   "region": "US",
+   "source": "Federal Reserve",
+   "type": "Central bank",
+   "time_ist": "2026-12-18T14:42:00+05:30",
+   "link": null
+  },
+  {
+   "title": "[Sample] US CPI inflation in focus as Treasury yields rise",
+   "region": "US",
+   "source": "Newswire",
+   "type": "Inflation",
+   "time_ist": "2026-12-18T15:59:00+05:30",
+   "link": null
+  },
+  {
+   "title": "[Sample] China PMI signals steady factory activity",
+   "region": "China",
+   "source": "Newswire",
+   "type": "Growth",
+   "time_ist": "2026-12-18T16:16:00+05:30",
+   "link": null
+  },
+  {
+   "title": "[Sample] ECB keeps policy approach data dependent",
+   "region": "Eurozone",
+   "source": "ECB",
+   "type": "Central bank",
+   "time_ist": "2026-12-18T17:33:00+05:30",
+   "link": null
+  },
+  {
+   "title": "[Sample] Bank of Japan publishes summary of opinions",
+   "region": "Japan",
+   "source": "BoJ",
+   "type": "Central bank",
+   "time_ist": "2026-12-18T18:50:00+05:30",
+   "link": null
+  },
+  {
+   "title": "[Sample] Crude oil firms on supply concerns in the Middle East",
+   "region": "Global",
+   "source": "Newswire",
+   "type": "Geopolitics",
+   "time_ist": "2026-12-18T19:07:00+05:30",
+   "link": null
+  }
+ ]
+}

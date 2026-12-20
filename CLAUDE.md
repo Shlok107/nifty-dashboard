@@ -1,0 +1,12 @@
+# nifty-dashboard: rules for Claude Code
+- This repository is public. Never commit names, email addresses, tokens or account data.
+- The public page is built by .github/workflows/publish.yml with python -m app.publish. It must work without a server.
+- No LLM/Claude calls in runtime code. No order placement. No telemetry.
+- analytics/ = pure functions with tests. providers/ = fetch + normalise only. pipeline.py wires them.
+- Every module payload carries Meta(source, as_of_ist, is_stale, mode). Never label seeded or cached data as live.
+- Times: zoneinfo Asia/Kolkata only; show "IST" suffix in UI and email.
+- Paths: pathlib from BASE_DIR only. Must run on Windows, macOS, Linux.
+- After changing backend schemas: run scripts/gen_types.sh. After changing web/: run scripts/build_ui.sh and commit static_ui/.
+- Secrets live in .env (git-ignored). Never print SMTP_PASSWORD or tokens in logs.
+- Before committing: pytest -q (backend), npm test && npm run lint && npx tsc --noEmit (web).
+- Do not send real emails from tests. Ask the person before sending any real email.

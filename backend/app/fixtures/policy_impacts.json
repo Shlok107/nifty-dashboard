@@ -1,0 +1,202 @@
+{
+ "rules": [
+  {
+   "key": "repo_cut",
+   "event": "RBI repo rate cut",
+   "all": [
+    "repo|policy rate|rbi"
+   ],
+   "any": [
+    "cuts? (?:the )?(?:repo|policy|key)",
+    "(?:repo|policy|key)(?: \\w+){0,3} (?:cut|reduced|lowered)",
+    "rate cut"
+   ],
+   "positive": [
+    "Banks",
+    "NBFC",
+    "Realty",
+    "Auto"
+   ],
+   "negative": [],
+   "lag": "1–2 quarters",
+   "why": "Loan rates fall as banks pass the cut on; deposit costs follow later."
+  },
+  {
+   "key": "repo_hike",
+   "event": "RBI repo rate hike",
+   "all": [
+    "repo|policy rate|rbi"
+   ],
+   "any": [
+    "(?:raises|hikes|increases) (?:the )?(?:repo|policy|key)",
+    "(?:repo|policy|key)(?: \\w+){0,3} (?:hiked?|raised|increased)",
+    "rate hike"
+   ],
+   "positive": [],
+   "negative": [
+    "NBFC",
+    "Realty",
+    "Auto"
+   ],
+   "lag": "1–2 quarters",
+   "why": "Floating-rate loans reprice first, which slows credit demand."
+  },
+  {
+   "key": "crr_cut",
+   "event": "CRR cut",
+   "all": [
+    "\\bcrr\\b|cash reserve ratio"
+   ],
+   "any": [
+    "cut|reduc|lower"
+   ],
+   "positive": [
+    "Banks",
+    "NBFC"
+   ],
+   "negative": [],
+   "lag": "1–4 weeks",
+   "why": "Frees lendable funds and eases money-market rates."
+  },
+  {
+   "key": "liquidity_add",
+   "event": "RBI liquidity injection (OMO purchase / VRR)",
+   "all": [
+    "\\bomo\\b|open market|\\bvrr\\b|variable rate repo"
+   ],
+   "any": [
+    "purchase|buy|inject|\\bvrr\\b|variable rate repo"
+   ],
+   "positive": [
+    "Banks",
+    "NBFC"
+   ],
+   "negative": [],
+   "lag": "Immediate",
+   "why": "Adds cash to the banking system and lowers short-term yields."
+  },
+  {
+   "key": "liquidity_drain",
+   "event": "RBI liquidity absorption (VRRR / OMO sale)",
+   "all": [
+    "vrrr|variable rate reverse|open market sale|omo sale"
+   ],
+   "any": [
+    ""
+   ],
+   "positive": [],
+   "negative": [
+    "Banks",
+    "NBFC"
+   ],
+   "lag": "Immediate",
+   "why": "Pulls surplus cash out, so short-term rates firm up."
+  },
+  {
+   "key": "gst_cut",
+   "event": "GST rate cut",
+   "all": [
+    "\\bgst\\b"
+   ],
+   "any": [
+    "cut|reduc|lower|slash|exempt"
+   ],
+   "positive": [
+    "FMCG",
+    "Auto",
+    "Consumer durables"
+   ],
+   "negative": [],
+   "lag": "1–4 weeks",
+   "why": "Lower shelf prices support volumes once old stock clears."
+  },
+  {
+   "key": "gst_hike",
+   "event": "GST rate increase",
+   "all": [
+    "\\bgst\\b"
+   ],
+   "any": [
+    "hike|raise|increase(?! in collection)"
+   ],
+   "positive": [],
+   "negative": [
+    "FMCG",
+    "Auto",
+    "Consumer durables"
+   ],
+   "lag": "1–4 weeks",
+   "why": "Higher prices slow demand until companies absorb or pass on the tax."
+  },
+  {
+   "key": "budget_capex",
+   "event": "Government capex push",
+   "all": [
+    "budget|capex|capital expenditure"
+   ],
+   "any": [
+    "infrastructure|railway|roads?|defen[cs]e|capex|capital expenditure"
+   ],
+   "positive": [
+    "Capital goods",
+    "Defence",
+    "Cement",
+    "Metals"
+   ],
+   "negative": [],
+   "lag": "1–2 quarters",
+   "why": "Budget outlays turn into orders, then revenue."
+  },
+  {
+   "key": "pli",
+   "event": "PLI scheme announcement",
+   "all": [
+    "\\bpli\\b|production[- ]linked"
+   ],
+   "any": [
+    ""
+   ],
+   "positive": [
+    "Electronics",
+    "Auto",
+    "Pharma"
+   ],
+   "negative": [],
+   "lag": "1–2 quarters",
+   "why": "Incentives arrive after production targets are met."
+  },
+  {
+   "key": "sebi_fno",
+   "event": "SEBI derivatives rule change",
+   "all": [
+    "sebi"
+   ],
+   "any": [
+    "derivative|f&o|futures|options|expiry|lot size|margin"
+   ],
+   "positive": [],
+   "negative": [
+    "Brokers",
+    "Exchanges"
+   ],
+   "lag": "1–4 weeks",
+   "why": "Tighter rules usually cut trading volumes."
+  },
+  {
+   "key": "fuel_tax",
+   "event": "Fuel tax or windfall tax change",
+   "all": [
+    "excise|windfall"
+   ],
+   "any": [
+    "petrol|diesel|crude|fuel|windfall"
+   ],
+   "positive": [],
+   "negative": [
+    "Energy"
+   ],
+   "lag": "Immediate",
+   "why": "Taxes change refiner and producer margins straight away."
+  }
+ ]
+}

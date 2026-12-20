@@ -1,0 +1,13 @@
+**
+!backend/requirements.txt
+!backend/app
+!web
+!docker-entrypoint.sh
+backend/app/static_ui
+web/node_modules
+web/.next
+web/out
+web/test-results
+web/playwright-report
+**/__pycache__
+**/.env*

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Bank of Japan：RSS</title>
+<link>http://www.boj.or.jp/en/rss/whatsnew.xml?id=1002</link>
+<atom:link href="http://www.boj.or.jp/en/rss/whatsnew.xml?id=1002" rel="self" type="application/rss+xml" />
+<description/>
+<item>
+<title>Change in the Guideline for Money Market Operations</title>
+<description/>
+<pubDate>Fri, 18 Dec 2026 12:40:00 +0900</pubDate>
+<link>http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf</link>
+<guid>http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf</guid>
+</item>
+<item>
+<title>Amendment to &quot;Principal Terms and Conditions of Complementary Deposit Facility&quot;</title>
+<description/>
+<pubDate>Fri, 18 Dec 2026 12:08:00 +0900</pubDate>
+<link>http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261218a.pdf</link>
+<guid>http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261218a.pdf</guid>
+</item>
+<item>
+<title>(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)</title>
+<description/>
+<pubDate>Fri, 18 Dec 2026 11:53:00 +0900</pubDate>
+<link>http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf</link>
+<guid>http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf</guid>
+</item>
+<item>
+<title>Developments in Real Exports and Real Imports</title>
+<description/>
+<pubDate>Thu, 17 Dec 2026 16:00:00 +0900</pubDate>
+<link>http://www.boj.or.jp/en/research/research_data/reri/index.htm</link>
+<guid>http://www.boj.or.jp/en/research/research_data/reri/index.htm</guid>
+</item>
+</channel>
+</rss>

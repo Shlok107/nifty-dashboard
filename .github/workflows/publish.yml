@@ -1,0 +1,92 @@
+# Fetches the data, builds the dashboard and publishes it on GitHub Pages. No computer of yours is involved.
+name: Publish dashboard
+
+on:
+  schedule: # UTC. GitHub may start these late or skip one.
+    - cron: "18,48 * * * *" # every 30 minutes, all week
+    - cron: "3,33 3-10 * * 1-5" # plus two more per hour from 08:33 to 16:03 IST
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # commits history.sql
+  actions: write # keeps the schedule switched on
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      NEXT_PUBLIC_DATA_MODE: static
+      NEXT_PUBLIC_API_BASE: /${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: pip install -q -r backend/requirements.txt
+
+      - name: Reuse the built page if web/ has not changed
+        id: ui
+        uses: actions/cache@v6
+        with:
+          path: web/out
+          key: ui-${{ env.NEXT_PUBLIC_API_BASE }}-${{ hashFiles('web/**', '!web/out/**') }}
+      - if: steps.ui.outputs.cache-hit != 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - if: steps.ui.outputs.cache-hit != 'true'
+        working-directory: web
+        run: npm ci && npm run build
+
+      - name: Last good copies from the previous run
+        uses: actions/cache@v6
+        with:
+          path: backend/data
+          key: data-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: data-
+      - name: Fetch and calculate
+        working-directory: backend
+        run: |
+          cp -R ../web/out ../site
+          python -m app.publish ../site
+        env:
+          BRIEF_ENABLED: "false" # the email has its own workflow
+          POLL_OPEN_SECONDS: "900"
+          POLL_EXTENDED_SECONDS: "1800"
+          INDIA_10Y_YIELD: ${{ vars.INDIA_10Y_YIELD }}
+          UPSTOX_ACCESS_TOKEN: ${{ secrets.UPSTOX_ACCESS_TOKEN }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+          retention-days: 1
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+      - name: Keep the daily history in the repository
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git add history.sql
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -qm "Daily history"
+            git pull -q --rebase && git push -q
+          fi
+      - name: Stop GitHub from pausing the schedule after 60 quiet days
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/publish.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

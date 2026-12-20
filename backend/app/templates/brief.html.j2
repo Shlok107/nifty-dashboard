@@ -1,0 +1,86 @@
+{% set ink = '#141c3a' %}{% set dim = '#545f85' %}{% set line = '#dfe4f1' %}
+{% set font = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;" %}
+{% set banner = {'Live': ('#e3f4ea', '#0b5c38'), 'Simulated': ('#fbe3e4', '#8f1522')}.get(b.mode, ('#fdf0d2', '#6e4700')) %}
+{% macro title(t) %}
+<tr><td style="padding:22px 0 6px;font-size:17px;font-weight:700;color:{{ ink }};">{{ t }}</td></tr>
+{% endmacro %}
+{% macro move(f) %}<span style="white-space:nowrap;color:{{ '#0b7a4b' if f.up else '#b3202e' if f.up == false else dim }};">{{ '▲ ' if f.up else '▼ ' if f.up == false else '' }}{{ f.change }}</span>{% endmacro %}
+{% macro facts(rows) %}
+<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px;">
+{% for f in rows %}
+<tr>
+<td style="padding:5px 8px 5px 0;border-bottom:1px solid {{ line }};color:{{ dim }};">{{ f.label }}</td>
+<td align="right" style="padding:5px 0;border-bottom:1px solid {{ line }};color:{{ ink }};font-weight:600;">{{ f.value }}{% if f.change %}&nbsp; {{ move(f) }}{% endif %}</td>
+</tr>
+{% endfor %}
+</table></td></tr>
+{% endmacro %}
+{% macro para(t, color=ink) %}
+<tr><td style="padding:4px 0;font-size:14px;line-height:1.5;color:{{ color }};">{{ t }}</td></tr>
+{% endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ b.subject }}</title>
+</head>
+<body style="margin:0;padding:0;background:#eef1f8;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f8;"><tr><td align="center" style="padding:16px 8px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;{{ font }}"><tr><td style="padding:20px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr><td style="font-size:22px;font-weight:700;color:{{ ink }};">Nifty 50 Morning Brief</td></tr>
+<tr><td style="font-size:14px;color:{{ dim }};padding:2px 0 12px;">{{ b.date }}</td></tr>
+<tr><td style="background:{{ banner[0] }};color:{{ banner[1] }};font-size:13px;line-height:1.45;padding:10px 12px;"><strong>{{ b.mode }} data.</strong> {{ b.mode_detail }}</td></tr>
+{{ title('Headline numbers') }}
+{{ facts(b.headline) }}
+{% if chart_src %}
+<tr><td style="padding-top:12px;"><img src="{{ chart_src }}" width="600" alt="Nifty 50 close with 20 and 50-day averages, last six months" style="width:100%;max-width:600px;height:auto;border:0;"></td></tr>
+{% endif %}
+{{ title(b.regime ~ ', bias ' ~ b.bias) }}
+{% for s in b.synthesis %}{{ para(s) }}{% endfor %}
+{{ para('Biggest parts of the score, on a scale from −100 to +100: ' ~ b.contributors | join('; ') ~ '.', dim) }}
+{{ title('What to watch') }}
+{% for w in b.watchpoints %}{{ para(w) }}{% endfor %}
+{{ title(b.levels_title) }}
+{{ facts(b.levels) }}
+{{ title('Scenarios') }}
+{% for s in b.scenarios %}
+<tr><td style="padding:6px 0;border-bottom:1px solid {{ line }};font-size:14px;line-height:1.5;color:{{ ink }};"><strong>{{ s.name }} {{ s.probability }}%</strong>, {{ 'range' if s.name == 'Base' else 'target' }} <strong>{{ s.target }}</strong><br><span style="color:{{ dim }};">Wrong if: {{ s.invalidation }}</span></td></tr>
+{% endfor %}
+{{ title('Macro moves') }}
+{{ facts(b.macro) }}
+{% for s in b.shocks %}
+{{ para('Active: ' ~ s.label ~ '. Helps ' ~ (s.helps | join(', ') or 'none') ~ '. Hurts ' ~ (s.hurts | join(', ') or 'none') ~ '.') }}
+{% else %}
+{{ para('No macro shock is active.', dim) }}
+{% endfor %}
+{{ title(b.calendar_title) }}
+{% for e in b.calendar %}
+<tr><td style="padding:5px 0;border-bottom:1px solid {{ line }};font-size:14px;color:{{ ink }};"><strong>{{ e.when }}</strong> {{ e.title }} <span style="color:{{ dim }};">({{ e.region }}, {{ e.impact }} impact{{ '' if e.confirmed else ', unconfirmed' }})</span></td></tr>
+{% else %}
+{{ para('Nothing scheduled.', dim) }}
+{% endfor %}
+{{ title('Top headlines') }}
+{% for n in b.news %}
+<tr><td style="padding:6px 0;border-bottom:1px solid {{ line }};font-size:14px;line-height:1.45;color:{{ ink }};">{% if n.link %}<a href="{{ n.link }}" style="color:#1f4fb8;">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}<br><span style="color:{{ dim }};font-size:13px;">{{ n.impact }} impact, {{ n.source }}, {{ n.region }}</span></td></tr>
+{% else %}
+{{ para('No headlines available.', dim) }}
+{% endfor %}
+{{ title(b.sectors_title ~ ': leaders') }}
+{{ facts(b.leaders) }}
+{{ title(b.sectors_title ~ ': laggards') }}
+{{ facts(b.laggards) }}
+{{ title('Heavyweight contributions') }}
+{{ facts(b.heavyweights) }}
+{{ para(b.heavyweights_note, dim) }}
+{% if b.dashboard_url %}
+<tr><td style="padding:18px 0 0;font-size:14px;"><a href="{{ b.dashboard_url }}" style="color:#1f4fb8;font-weight:600;">Open the dashboard</a></td></tr>
+{% endif %}
+<tr><td style="padding:22px 0 0;font-size:12px;line-height:1.5;color:{{ dim }};">{{ b.disclaimer }}</td></tr>
+</table>
+</td></tr></table>
+</td></tr></table>
+</body>
+</html>

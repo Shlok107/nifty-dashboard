@@ -1,0 +1,71 @@
+{% macro facts(rows) %}
+{% for f in rows %}
+  {{ f.label }}: {{ f.value }}{% if f.change %} ({{ f.change }}){% endif %}
+
+{% endfor %}
+{% endmacro %}
+Nifty 50 Morning Brief, {{ b.date }}
+
+{{ b.mode }} data. {{ b.mode_detail }}
+
+HEADLINE NUMBERS
+{{ facts(b.headline) }}
+OVERALL VIEW: {{ b.regime }}, bias {{ b.bias }} (scale -100 to +100)
+{% for s in b.synthesis %}
+  {{ s }}
+{% endfor %}
+  Biggest parts of the score:
+{% for c in b.contributors %}
+  - {{ c }}
+{% endfor %}
+  What to watch:
+{% for w in b.watchpoints %}
+  - {{ w }}
+{% endfor %}
+
+{{ b.levels_title | upper }}
+{{ facts(b.levels) }}
+SCENARIOS
+{% for s in b.scenarios %}
+  {{ s.name }} {{ s.probability }}%: {{ 'range' if s.name == 'Base' else 'target' }} {{ s.target }}. Wrong if: {{ s.invalidation }}.
+{% endfor %}
+
+MACRO MOVES
+{{ facts(b.macro) }}
+{% for s in b.shocks %}
+  Active: {{ s.label }}. Helps {{ s.helps | join(', ') or 'none' }}. Hurts {{ s.hurts | join(', ') or 'none' }}.
+{% else %}
+  No macro shock is active.
+{% endfor %}
+
+{{ b.calendar_title | upper }}
+{% for e in b.calendar %}
+  {{ e.when }}: {{ e.title }} ({{ e.region }}, {{ e.impact }} impact{{ '' if e.confirmed else ', unconfirmed' }})
+{% else %}
+  Nothing scheduled.
+{% endfor %}
+
+TOP HEADLINES
+{% for n in b.news %}
+  [{{ n.impact }}] {{ n.title }} ({{ n.source }}, {{ n.region }}){% if n.link %}
+
+    {{ n.link }}{% endif %}
+
+{% else %}
+  No headlines available.
+{% endfor %}
+
+{{ b.sectors_title | upper }}
+  Leaders
+{{ facts(b.leaders) }}
+  Laggards
+{{ facts(b.laggards) }}
+HEAVYWEIGHTS
+{{ facts(b.heavyweights) }}
+  {{ b.heavyweights_note }}
+
+{% if b.dashboard_url %}
+Dashboard: {{ b.dashboard_url }}
+
+{% endif %}
+{{ b.disclaimer }}

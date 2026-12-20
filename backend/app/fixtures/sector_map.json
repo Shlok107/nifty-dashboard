@@ -1,0 +1,126 @@
+{
+ "index": {
+  "key": "nifty",
+  "name": "Nifty 50",
+  "yahoo": "^NSEI",
+  "nse": "NIFTY 50"
+ },
+ "vix": {
+  "key": "vix",
+  "name": "India VIX",
+  "yahoo": "^INDIAVIX",
+  "nse": "INDIA VIX"
+ },
+ "sectors": [
+  {
+   "key": "bank",
+   "name": "Bank Nifty",
+   "yahoo": "^NSEBANK",
+   "nse": "NIFTY BANK"
+  },
+  {
+   "key": "finnifty",
+   "name": "FinNifty",
+   "yahoo": "NIFTY_FIN_SERVICE.NS",
+   "nse": "NIFTY FINANCIAL SERVICES"
+  },
+  {
+   "key": "midcap",
+   "name": "Midcap 100",
+   "yahoo": null,
+   "nse": "NIFTY MIDCAP 100"
+  },
+  {
+   "key": "smallcap",
+   "name": "Smallcap 100",
+   "yahoo": null,
+   "nse": "NIFTY SMALLCAP 100"
+  },
+  {
+   "key": "it",
+   "name": "IT",
+   "yahoo": "^CNXIT",
+   "nse": "NIFTY IT"
+  },
+  {
+   "key": "auto",
+   "name": "Auto",
+   "yahoo": "^CNXAUTO",
+   "nse": "NIFTY AUTO"
+  },
+  {
+   "key": "pharma",
+   "name": "Pharma",
+   "yahoo": "^CNXPHARMA",
+   "nse": "NIFTY PHARMA"
+  },
+  {
+   "key": "fmcg",
+   "name": "FMCG",
+   "yahoo": "^CNXFMCG",
+   "nse": "NIFTY FMCG"
+  },
+  {
+   "key": "metal",
+   "name": "Metals",
+   "yahoo": "^CNXMETAL",
+   "nse": "NIFTY METAL"
+  },
+  {
+   "key": "energy",
+   "name": "Energy",
+   "yahoo": "^CNXENERGY",
+   "nse": "NIFTY ENERGY"
+  },
+  {
+   "key": "defence",
+   "name": "Defence",
+   "yahoo": null,
+   "nse": "NIFTY INDIA DEFENCE"
+  }
+ ],
+ "macro": [
+  {
+   "key": "brent",
+   "name": "Brent crude",
+   "yahoo": "BZ=F",
+   "unit": "USD/bbl"
+  },
+  {
+   "key": "wti",
+   "name": "WTI crude",
+   "yahoo": "CL=F",
+   "unit": "USD/bbl"
+  },
+  {
+   "key": "usdinr",
+   "name": "USD/INR",
+   "yahoo": "INR=X",
+   "unit": "₹"
+  },
+  {
+   "key": "dxy",
+   "name": "Dollar index",
+   "yahoo": "DX-Y.NYB",
+   "unit": "index"
+  },
+  {
+   "key": "us10y",
+   "name": "US 10Y yield",
+   "yahoo": "^TNX",
+   "unit": "%"
+  },
+  {
+   "key": "gold",
+   "name": "Gold",
+   "yahoo": "GC=F",
+   "unit": "USD/oz"
+  },
+  {
+   "key": "silver",
+   "name": "Silver",
+   "yahoo": "SI=F",
+   "unit": "USD/oz"
+  }
+ ]
+}

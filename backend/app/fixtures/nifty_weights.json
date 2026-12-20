@@ -1,0 +1,66 @@
+{
+ "as_of": "2026-12-18",
+ "source": "Free-float market cap from NSE equity-stock-indices, share of the 50 constituents",
+ "weights": [
+  {
+   "symbol": "HDFCBANK",
+   "yahoo": "HDFCBANK.NS",
+   "name": "HDFC Bank",
+   "weight": 11.3
+  },
+  {
+   "symbol": "ICICIBANK",
+   "yahoo": "ICICIBANK.NS",
+   "name": "ICICI Bank",
+   "weight": 9.87
+  },
+  {
+   "symbol": "RELIANCE",
+   "yahoo": "RELIANCE.NS",
+   "name": "Reliance Industries",
+   "weight": 7.0
+  },
+  {
+   "symbol": "BHARTIARTL",
+   "yahoo": "BHARTIARTL.NS",
+   "name": "Bharti Airtel",
+   "weight": 5.12
+  },
+  {
+   "symbol": "LT",
+   "yahoo": "LT.NS",
+   "name": "Larsen & Toubro",
+   "weight": 4.25
+  },
+  {
+   "symbol": "SBIN",
+   "yahoo": "SBIN.NS",
+   "name": "State Bank of India",
+   "weight": 3.86
+  },
+  {
+   "symbol": "AXISBANK",
+   "yahoo": "AXISBANK.NS",
+   "name": "Axis Bank",
+   "weight": 3.4
+  },
+  {
+   "symbol": "INFY",
+   "yahoo": "INFY.NS",
+   "name": "Infosys",
+   "weight": 3.26
+  },
+  {
+   "symbol": "ITC",
+   "yahoo": "ITC.NS",
+   "name": "ITC",
+   "weight": 2.47
+  },
+  {
+   "symbol": "TCS",
+   "yahoo": "TCS.NS",
+   "name": "TCS",
+   "weight": 2.18
+  }
+ ]
+}

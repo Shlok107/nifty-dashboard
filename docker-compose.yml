@@ -1,0 +1,10 @@
+services:
+  dashboard:
+    build: .
+    restart: unless-stopped
+    # HOST=0.0.0.0 in .env opens the dashboard to other devices on the network
+    ports:
+      - "${HOST:-127.0.0.1}:${PORT:-8000}:8000"
+    volumes:
+      - ./backend/data:/app/data
+    env_file: .env

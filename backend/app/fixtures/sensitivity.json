@@ -1,0 +1,322 @@
+{
+ "shocks": [
+  {
+   "key": "crude_up",
+   "label": "Crude +10%",
+   "watch": "brent",
+   "size": 10,
+   "unit": "pct",
+   "cells": {
+    "bank": {
+     "score": -1,
+     "why": "Higher inflation and bond yields hurt treasury books"
+    },
+    "finnifty": {
+     "score": -1,
+     "why": "Rate-sensitive lenders lose on higher yields"
+    },
+    "midcap": {
+     "score": -1,
+     "why": "Input costs rise faster than pricing power"
+    },
+    "smallcap": {
+     "score": -1,
+     "why": "Small firms absorb more fuel and freight cost"
+    },
+    "it": {
+     "score": 0,
+     "why": "Little direct crude exposure"
+    },
+    "auto": {
+     "score": -2,
+     "why": "Fuel costs hit demand and input costs rise"
+    },
+    "pharma": {
+     "score": 0,
+     "why": "Minor solvent and freight cost"
+    },
+    "fmcg": {
+     "score": -1,
+     "why": "Packaging and freight costs rise"
+    },
+    "metal": {
+     "score": -1,
+     "why": "Energy is a large smelting cost"
+    },
+    "energy": {
+     "score": 1,
+     "why": "Upstream producers gain; oil marketing companies lose"
+    },
+    "defence": {
+     "score": 0,
+     "why": "Order books are set by government budgets"
+    }
+   }
+  },
+  {
+   "key": "inr_down",
+   "label": "INR −2%",
+   "watch": "usdinr",
+   "size": 2,
+   "unit": "pct",
+   "cells": {
+    "bank": {
+     "score": -1,
+     "why": "Foreign outflows and tighter liquidity"
+    },
+    "finnifty": {
+     "score": -1,
+     "why": "Foreign selling falls on financials first"
+    },
+    "midcap": {
+     "score": -1,
+     "why": "Imported input costs rise"
+    },
+    "smallcap": {
+     "score": -1,
+     "why": "Less hedging and more import cost"
+    },
+    "it": {
+     "score": 2,
+     "why": "Dollar revenue is worth more in rupees"
+    },
+    "auto": {
+     "score": 0,
+     "why": "Exporters gain, import content costs more"
+    },
+    "pharma": {
+     "score": 1,
+     "why": "US generics sales convert at a better rate"
+    },
+    "fmcg": {
+     "score": -1,
+     "why": "Palm oil and crude derivatives cost more"
+    },
+    "metal": {
+     "score": 1,
+     "why": "Metal prices are linked to the dollar"
+    },
+    "energy": {
+     "score": -1,
+     "why": "Crude import bill rises"
+    },
+    "defence": {
+     "score": -1,
+     "why": "Imported components cost more"
+    }
+   }
+  },
+  {
+   "key": "us10y_up",
+   "label": "US 10Y +25 bp",
+   "watch": "us10y",
+   "size": 25,
+   "unit": "bp",
+   "cells": {
+    "bank": {
+     "score": -1,
+     "why": "Foreign money moves toward US bonds"
+    },
+    "finnifty": {
+     "score": -1,
+     "why": "Higher global yields lift funding costs"
+    },
+    "midcap": {
+     "score": -1,
+     "why": "Higher discount rate on growth earnings"
+    },
+    "smallcap": {
+     "score": -2,
+     "why": "Risk appetite for small caps falls first"
+    },
+    "it": {
+     "score": -1,
+     "why": "Valuations compress and US clients delay spending"
+    },
+    "auto": {
+     "score": -1,
+     "why": "Higher financing cost"
+    },
+    "pharma": {
+     "score": 0,
+     "why": "Defensive earnings"
+    },
+    "fmcg": {
+     "score": 0,
+     "why": "Defensive earnings"
+    },
+    "metal": {
+     "score": -1,
+     "why": "Stronger dollar weighs on metals"
+    },
+    "energy": {
+     "score": 0,
+     "why": "Driven more by crude than by rates"
+    },
+    "defence": {
+     "score": 0,
+     "why": "Domestic order book"
+    }
+   }
+  },
+  {
+   "key": "dxy_up",
+   "label": "DXY +2%",
+   "watch": "dxy",
+   "size": 2,
+   "unit": "pct",
+   "cells": {
+    "bank": {
+     "score": -1,
+     "why": "Emerging-market outflows"
+    },
+    "finnifty": {
+     "score": -1,
+     "why": "Emerging-market outflows"
+    },
+    "midcap": {
+     "score": -1,
+     "why": "Emerging-market outflows"
+    },
+    "smallcap": {
+     "score": -1,
+     "why": "Emerging-market outflows"
+    },
+    "it": {
+     "score": 1,
+     "why": "Dollar revenue, partly offset by weaker euro and pound"
+    },
+    "auto": {
+     "score": 0,
+     "why": "Mixed export and import effect"
+    },
+    "pharma": {
+     "score": 1,
+     "why": "Dollar revenue from the US"
+    },
+    "fmcg": {
+     "score": 0,
+     "why": "Mostly domestic"
+    },
+    "metal": {
+     "score": -2,
+     "why": "Dollar-priced metals fall when the dollar rises"
+    },
+    "energy": {
+     "score": -1,
+     "why": "Crude import bill rises in rupees"
+    },
+    "defence": {
+     "score": 0,
+     "why": "Domestic order book"
+    }
+   }
+  },
+  {
+   "key": "gold_up",
+   "label": "Gold +5%",
+   "watch": "gold",
+   "size": 5,
+   "unit": "pct",
+   "cells": {
+    "bank": {
+     "score": 0,
+     "why": "Small gold-loan benefit"
+    },
+    "finnifty": {
+     "score": 1,
+     "why": "Gold-loan lenders gain from higher collateral value"
+    },
+    "midcap": {
+     "score": 0,
+     "why": "No direct link"
+    },
+    "smallcap": {
+     "score": 0,
+     "why": "No direct link"
+    },
+    "it": {
+     "score": 0,
+     "why": "No direct link"
+    },
+    "auto": {
+     "score": 0,
+     "why": "No direct link"
+    },
+    "pharma": {
+     "score": 0,
+     "why": "No direct link"
+    },
+    "fmcg": {
+     "score": 0,
+     "why": "No direct link"
+    },
+    "metal": {
+     "score": 1,
+     "why": "Precious-metal producers gain"
+    },
+    "energy": {
+     "score": 0,
+     "why": "No direct link"
+    },
+    "defence": {
+     "score": 0,
+     "why": "Often rises with geopolitical risk; no direct earnings link"
+    }
+   }
+  },
+  {
+   "key": "in10y_up",
+   "label": "India 10Y +25 bp",
+   "watch": "in10y",
+   "size": 25,
+   "unit": "bp",
+   "cells": {
+    "bank": {
+     "score": -2,
+     "why": "Mark-to-market losses on government bonds"
+    },
+    "finnifty": {
+     "score": -2,
+     "why": "Non-bank lenders refinance at higher cost"
+    },
+    "midcap": {
+     "score": -1,
+     "why": "Higher borrowing cost"
+    },
+    "smallcap": {
+     "score": -1,
+     "why": "Higher borrowing cost"
+    },
+    "it": {
+     "score": 0,
+     "why": "Net cash balance sheets"
+    },
+    "auto": {
+     "score": -1,
+     "why": "Vehicle loans cost more"
+    },
+    "pharma": {
+     "score": 0,
+     "why": "Low debt"
+    },
+    "fmcg": {
+     "score": 0,
+     "why": "Low debt"
+    },
+    "metal": {
+     "score": -1,
+     "why": "Debt-heavy balance sheets"
+    },
+    "energy": {
+     "score": -1,
+     "why": "Capital-intensive projects cost more"
+    },
+    "defence": {
+     "score": 0,
+     "why": "Customer advances fund most work"
+    }
+   }
+  }
+ ]
+}

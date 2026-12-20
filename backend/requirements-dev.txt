@@ -1,0 +1,21 @@
+-r requirements.txt
+aiosmtpd==1.4.6
+atpublic==8.0.1 ; python_full_version < '3.11'
+atpublic==9.0.0 ; python_full_version >= '3.11'
+attrs==26.1.0
+backports-asyncio-runner==1.2.0 ; python_full_version < '3.11'
+colorama==0.4.6 ; sys_platform == 'win32'
+coverage==7.16.2 ; python_full_version < '3.11'
+coverage==7.18.0 ; python_full_version >= '3.11'
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+pygments==2.21.0
+pytest==9.2.0
+pytest-asyncio==1.5.0
+pytest-cov==7.1.0
+respx==0.23.1
+ruff==0.17.8
+time-machine==3.5.1 ; python_full_version < '3.11'
+time-machine==3.6.0 ; python_full_version >= '3.11'
+tomli==2.5.0 ; python_full_version < '3.11'

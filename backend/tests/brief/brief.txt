@@ -1,0 +1,85 @@
+Nifty 50 Morning Brief, Mon 21 Dec 2026
+
+Simulated data. Prices as of Fri 18 Dec 2026, 15:30 IST. No live source answered. Every number here is sample data, so do not act on it.
+
+HEADLINE NUMBERS
+  Nifty 50, Fri 18 Dec: 25,728.55 (−0.15%)
+  GIFT Nifty gap: 25,820.00 (gap-up) (+0.36%)
+  India VIX: 13.39 (−5.44%)
+  FII net cash, Fri 18 Dec: +4,126 cr
+  DII net cash, Fri 18 Dec: −151 cr
+
+OVERALL VIEW: Range, bias +55 (scale -100 to +100)
+  Nifty is range-bound: no strong trend and no confirmed break of the 20-session range.
+  The bias score is +55, which reads as strongly positive. The biggest support is trend (above EMA 20/50/200).
+  The nearest support is around 25,698 (-0.12%) and the nearest resistance around 25,739 (+0.04%).
+  Biggest parts of the score:
+  - Trend +21 (above EMA 20/50/200)
+  - Flows +13 (FII+DII ₹+8,962 cr over 5 sessions)
+  - Momentum +11 (RSI 59)
+  What to watch:
+  - Resistance near 25,739: 10 levels overlap (+0.04% from spot)
+  - Support near 25,698: 13 levels overlap (-0.12% from spot)
+  - Put wall at 25,500: Largest put open interest below spot (-0.89% from spot)
+
+KEY LEVELS FOR MON 21 DEC
+  CPR: 25,734.89 – 25,747.56 (narrow)
+  R2: 25,832.57
+  R1: 25,780.56
+  S1: 25,689.21
+  S2: 25,649.87
+  Nearest swing above: 25,743.17
+  Nearest swing below: 25,713.43
+  Call walls (resistance): 26,000, 25,800, 26,100
+  Put walls (support): 25,500, 25,000, 25,600
+  Max pain: 25,750
+  Expected move to Tue 22 Dec: 25,578–25,879 (±151)
+  Likely range to Mon 28 Dec (68%): 25,323–26,134
+
+SCENARIOS
+  Bull 31%: target 25,817. Wrong if: Close below 25,689.
+  Base 49%: range 25,689–25,781. Wrong if: Close outside 25,689–25,781.
+  Bear 20%: target 25,656. Wrong if: Close above 25,781.
+
+MACRO MOVES
+  Brent crude: 87.80 USD/bbl (+0.80%)
+  WTI crude: 80.69 USD/bbl (+0.80%)
+  USD/INR: 92.31 (−0.12%)
+  Dollar index: 106.29 (+0.18%)
+  US 10Y yield: 4.98% (+3.0 bp)
+  India 10Y yield: 7.24%
+  Gold: 3,677.90 USD/oz (+0.35%)
+
+  No macro shock is active.
+
+TODAY'S CALENDAR (IST)
+  Nothing scheduled.
+
+TOP HEADLINES
+  [Med] [Sample] Crude oil firms on supply concerns in the Middle East (Newswire, Global)
+  [Med] [Sample] ECB keeps policy approach data dependent (ECB, Eurozone)
+  [Med] [Sample] China PMI signals steady factory activity (Newswire, China)
+  [Med] [Sample] US CPI inflation in focus as Treasury yields rise (Newswire, US)
+  [Med] [Sample] Federal Reserve issues FOMC statement (Federal Reserve, US)
+
+SECTORS, FRI 18 DEC
+  Leaders
+  Pharma: 31,693.90 (+1.48%)
+  IT: 32,692.70 (+1.35%)
+  Smallcap 100: 20,004.20 (+0.83%)
+
+  Laggards
+  Auto: 28,396.55 (−0.14%)
+  Energy: 36,566.40 (+0.31%)
+  Metals: 11,638.20 (+0.41%)
+
+HEAVYWEIGHTS
+  ICICI Bank: 1,636.30 (−35.5 pts)
+  State Bank of India: 1,112.00 (+26.8 pts)
+  Bharti Airtel: 2,002.40 (−23.1 pts)
+  Axis Bank: 1,405.40 (−14.9 pts)
+  TCS: 2,540.00 (+10.1 pts)
+
+  The ten heaviest stocks moved Nifty by −24.2 points. The whole index moved −38.0.
+
+For information and education only. Not investment advice. The author is not a SEBI-registered investment adviser or research analyst. Data may be delayed or simulated.

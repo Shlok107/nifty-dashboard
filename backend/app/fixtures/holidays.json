@@ -1,0 +1,155 @@
+{
+ "note": "2026 from NSE api/holiday-master on 2026-12-20. NSE had not published 2027 yet, so 2027 is a broker's tentative list. The app replaces a year as soon as NSE returns it.",
+ "holidays": [
+  {
+   "date": "2026-01-15",
+   "name": "Municipal Corporation Election - Maharashtra",
+   "confirmed": true
+  },
+  {
+   "date": "2026-01-26",
+   "name": "Republic Day",
+   "confirmed": true
+  },
+  {
+   "date": "2026-02-15",
+   "name": "Mahashivratri",
+   "confirmed": true
+  },
+  {
+   "date": "2026-03-03",
+   "name": "Holi",
+   "confirmed": true
+  },
+  {
+   "date": "2026-03-21",
+   "name": "Id-Ul-Fitr (Ramadan Eid)",
+   "confirmed": true
+  },
+  {
+   "date": "2026-03-26",
+   "name": "Shri Ram Navami",
+   "confirmed": true
+  },
+  {
+   "date": "2026-03-31",
+   "name": "Shri Mahavir Jayanti",
+   "confirmed": true
+  },
+  {
+   "date": "2026-04-03",
+   "name": "Good Friday",
+   "confirmed": true
+  },
+  {
+   "date": "2026-04-14",
+   "name": "Dr. Baba Saheb Ambedkar Jayanti",
+   "confirmed": true
+  },
+  {
+   "date": "2026-05-01",
+   "name": "Maharashtra Day",
+   "confirmed": true
+  },
+  {
+   "date": "2026-05-28",
+   "name": "Bakri Id",
+   "confirmed": true
+  },
+  {
+   "date": "2026-06-26",
+   "name": "Muharram",
+   "confirmed": true
+  },
+  {
+   "date": "2026-08-15",
+   "name": "Independence Day",
+   "confirmed": true
+  },
+  {
+   "date": "2026-09-14",
+   "name": "Ganesh Chaturthi",
+   "confirmed": true
+  },
+  {
+   "date": "2026-10-02",
+   "name": "Mahatma Gandhi Jayanti",
+   "confirmed": true
+  },
+  {
+   "date": "2026-10-20",
+   "name": "Dussehra",
+   "confirmed": true
+  },
+  {
+   "date": "2026-11-08",
+   "name": "Diwali Laxmi Pujan*",
+   "confirmed": true
+  },
+  {
+   "date": "2026-11-10",
+   "name": "Diwali-Balipratipada",
+   "confirmed": true
+  },
+  {
+   "date": "2026-11-24",
+   "name": "Prakash Gurpurb Sri Guru Nanak Dev",
+   "confirmed": true
+  },
+  {
+   "date": "2026-12-25",
+   "name": "Christmas",
+   "confirmed": true
+  },
+  {
+   "date": "2027-01-26",
+   "name": "Republic Day",
+   "confirmed": false
+  },
+  {
+   "date": "2027-03-10",
+   "name": "Id-Ul-Fitr (Ramzan Eid)",
+   "confirmed": false
+  },
+  {
+   "date": "2027-03-22",
+   "name": "Holi",
+   "confirmed": false
+  },
+  {
+   "date": "2027-03-26",
+   "name": "Good Friday",
+   "confirmed": false
+  },
+  {
+   "date": "2027-04-14",
+   "name": "Dr. Baba Saheb Ambedkar Jayanti",
+   "confirmed": false
+  },
+  {
+   "date": "2027-04-15",
+   "name": "Shri Ram Navami",
+   "confirmed": false
+  },
+  {
+   "date": "2027-04-19",
+   "name": "Shri Mahavir Jayanti",
+   "confirmed": false
+  },
+  {
+   "date": "2027-05-17",
+   "name": "Bakri Id",
+   "confirmed": false
+  },
+  {
+   "date": "2027-06-16",
+   "name": "Muharram",
+   "confirmed": false
+  },
+  {
+   "date": "2027-10-29",
+   "name": "Diwali Laxmi Pujan",
+   "confirmed": false
+  }
+ ]
+}
