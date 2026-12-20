@@ -14,9 +14,8 @@ permissions:
   pages: write
   id-token: write
 
-concurrency: # one chain only: a newer run replaces the waiting one
+concurrency: # one chain only: at most one run waits behind the current one, and the newest wins
   group: publish
-  cancel-in-progress: true
 
 jobs:
   publish:

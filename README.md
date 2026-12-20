@@ -16,7 +16,7 @@ A dashboard that keeps itself up to date, either on GitHub for free or on your o
 - **In a copy of this repository:** create two environments under Settings, Environments: `wait-4` with a wait timer of 4 minutes and `wait-14` with 14.
 - **If updates stop:** the page itself relabels its data from Live to Cached and marks it stale, after 15 minutes in market hours or 45 minutes otherwise. Look at the **Actions** tab to see why.
 - **Refresh button:** loads the newest published data. It cannot start a new fetch.
-- **Run it now:** Actions, "Publish dashboard", "Run workflow".
+- **Run it now:** Actions, "Publish dashboard", "Run workflow". It starts once the current pause ends, at most 14 minutes later.
 - **Turn it off:** Actions, "Publish dashboard", "…", "Disable workflow". To take the page down, use Settings, Pages, "Unpublish site".
 - **Optional settings** (Settings, "Secrets and variables", Actions): variable `INDIA_10Y_YIELD`, secret `UPSTOX_ACCESS_TOKEN`.
 - `history.sql` holds one row per trading day. The workflow updates it by itself.
