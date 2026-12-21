@@ -15,8 +15,9 @@ A dashboard that keeps itself up to date, either on GitHub for free or on your o
 - **How often:** about every 5 to 6 minutes from 09:00 to 15:50 IST on trading days, and every 15 minutes otherwise. Each run starts the next one after a pause, because GitHub's own schedule is not punctual. A second workflow, **Watchdog**, checks every 5 minutes and restarts the updates if they stopped; the two restart each other, and GitHub's schedule is a last resort.
 - **In a copy of this repository:** create two environments under Settings, Environments: `wait-4` with a wait timer of 4 minutes and `wait-14` with 14.
 - **If updates stop:** the page itself relabels its data from Live to Cached and marks it stale, after 15 minutes in market hours or 45 minutes otherwise. Look at the **Actions** tab to see why.
-- **Live Nifty price:** in market hours the open page fetches the Nifty price, change and day range itself every 15 seconds, from Moneycontrol's public price feed. The other figures come from the published run.
+- **Live Nifty price:** in market hours the open page asks for NSE's Nifty price every 15 seconds, through a small free Cloudflare relay (`relay/`), because NSE lets only its own sites read its data from a browser. NSE's public price runs 1 to 3 minutes behind the exchange and is stamped to the minute; the page shows that stamp. The other figures come from the published run.
 - **Refresh button:** fetches the live Nifty price at once and loads the newest published run.
+- **Set up the relay:** `cd relay && npx wrangler login && npx wrangler deploy` (a free Cloudflare account). Put the address it prints in the repository variable `LIVE_URL`, and the origin of your page in `ALLOWED` in `relay/worker.js`. With `LIVE_URL` blank the page skips the live price.
 - **Run it now:** Actions, "Publish dashboard", "Run workflow". It starts once the current pause ends, at most 14 minutes later.
 - **Turn it off:** Actions, "Publish dashboard", "…", "Disable workflow". To take the page down, use Settings, Pages, "Unpublish site".
 - **Optional settings** (Settings, "Secrets and variables", Actions): variable `INDIA_10Y_YIELD`, secret `UPSTOX_ACCESS_TOKEN`.
@@ -151,7 +152,7 @@ Put comments on their own line. A comment after a blank value would be read as t
 | Source | Used for | Delay |
 |---|---|---|
 | Yahoo Finance | Index, sector, stock and macro prices, history | Real time for the Nifty when checked; some other markets are delayed |
-| Moneycontrol (public page only) | Live Nifty price in the browser | Real time |
+| NSE via the Cloudflare relay (public page only) | Live Nifty price in the browser | 1 to 3 minutes |
 | NSE website | Option chain, breadth, P/E, futures, FII/DII, GIFT Nifty, holidays | A few minutes; FII/DII once a day in the evening |
 | Upstox (optional) | Option chain when NSE does not answer | Near real time |
 | RBI, SEBI, Fed, ECB, BoJ, ET Markets, Google News | Headlines | Minutes |

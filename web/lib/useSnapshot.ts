@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { STATIC, fetchSnapshot, postRefresh } from "./api";
-import { applyLive, fetchLive, type LiveQuote } from "./live";
+import { LIVE_URL, applyLive, fetchLive, type LiveQuote } from "./live";
 import type { Snapshot } from "./types";
 
 const RETRY_SECONDS = 15;
@@ -16,7 +16,7 @@ export function useSnapshot() {
 
   /** The published page is minutes old, so in static mode the browser fetches the Nifty price itself. */
   const live = useCallback(async () => {
-    if (!STATIC) return null;
+    if (!STATIC || !LIVE_URL) return null;
     try {
       quote.current = await fetchLive();
       setSnap((s) => (s && quote.current ? applyLive(s, quote.current) : s));
@@ -43,7 +43,7 @@ export function useSnapshot() {
 
   const open = snap?.market_status === "open" || snap?.market_status === "pre_open";
   useEffect(() => {
-    if (!STATIC || !open) return;
+    if (!STATIC || !LIVE_URL || !open) return;
     void live();
     const t = setInterval(() => { if (!document.hidden) void live(); }, LIVE_SECONDS * 1000);
     return () => clearInterval(t);

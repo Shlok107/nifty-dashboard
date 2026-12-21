@@ -29,6 +29,7 @@ jobs:
     env:
       NEXT_PUBLIC_DATA_MODE: static
       NEXT_PUBLIC_API_BASE: /${{ github.event.repository.name }}
+      NEXT_PUBLIC_LIVE_URL: ${{ vars.LIVE_URL }} # the relay in relay/; blank turns the live price off
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -43,7 +44,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: web/out
-          key: ui-${{ env.NEXT_PUBLIC_API_BASE }}-${{ hashFiles('web/**', '!web/out/**') }}
+          key: ui-${{ env.NEXT_PUBLIC_API_BASE }}-${{ env.NEXT_PUBLIC_LIVE_URL }}-${{ hashFiles('web/**', '!web/out/**') }}
       - if: steps.ui.outputs.cache-hit != 'true'
         uses: actions/setup-node@v7
         with:
