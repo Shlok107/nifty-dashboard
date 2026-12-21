@@ -31,7 +31,7 @@ export function M06Projections({ module }: { module: ModuleOf<"projections"> }) 
           ))}
         </tbody>
       </table>
-      <p className="small dim mt-2">{d.disclaimer}</p>
+      <p className="small faint mt-2">{d.disclaimer}</p>
     </>
   );
 }

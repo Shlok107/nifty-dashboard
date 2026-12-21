@@ -34,7 +34,7 @@ export function M07Summary({ module }: { module: ModuleOf<"summary"> }) {
           </div>
         ))}
       </div>
-      <p className="small dim mt-auto pt-3">{d.disclaimer}</p>
+      <p className="small faint mt-auto pt-3">{d.disclaimer}</p>
     </>
   );
 }

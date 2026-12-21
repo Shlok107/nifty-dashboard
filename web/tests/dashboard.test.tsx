@@ -21,7 +21,7 @@ describe("modules render from the fixture", () => {
   it.each(snap.modules.map((m) => [m.id, m.title] as const))("module %i: %s", async (id, title) => {
     await open();
     const card = within(document.getElementById(`m${id}`)!);
-    expect(card.getByRole("heading", { level: 2, name: new RegExp(title.replace(/[&]/g, ".")) })).toBeTruthy();
+    expect(card.getByRole("heading", { level: 2 }).getAttribute("title")).toBe(title); // short label shown, full title kept
     expect(card.getByText(/as of/).textContent).toContain("IST");
     expect(card.getAllByText("Simulated/Seeded").length).toBeGreaterThan(0);
     expect(card.queryByText(/could not be drawn/)).toBeNull();

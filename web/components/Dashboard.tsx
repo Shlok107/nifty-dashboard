@@ -25,6 +25,9 @@ import { Watchlist } from "./shell/Watchlist";
 
 const TABS: [number, string][] = [[7, "Summary"], [1, "Index"], [3, "Metrics"], [2, "Levels"], [4, "Options"], [6, "Scenarios"],
   [5, "Macro"], [10, "Sectors"], [9, "India news"], [8, "World news"]];
+/** Short card titles; the full module title stays in the tooltip and the exports. */
+const LABEL: Record<number, string> = { 1: "Nifty 50", 2: "Support and resistance", 3: "Key metrics", 4: "Options", 5: "Macro",
+  6: "Scenarios", 7: "Summary", 8: "World news", 9: "India news", 10: "Sectors and stocks" };
 type Panel = "watch" | "heavy" | "help" | null;
 
 export function Dashboard() {
@@ -128,7 +131,7 @@ function Loaded({ snap, error, refreshing, refresh }: {
   });
 
   const card = (id: number, body: React.ReactNode, meta?: Snapshot["modules"][number]["meta"]) => (
-    <Card key={id} module={snap.modules[id - 1]} meta={meta} active={active === id}>{body}</Card>
+    <Card key={id} module={snap.modules[id - 1]} label={LABEL[id]} meta={meta} active={active === id}>{body}</Card>
   );
   const sectors = getModule(snap, "sectors");
   return (

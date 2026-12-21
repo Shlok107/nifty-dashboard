@@ -34,7 +34,8 @@ export function M05Macro({ module }: { module: ModuleOf<"macro"> }) {
           </Tile>
         ))}
       </div>
-      <h3>If this happens, who gains and who loses</h3>
+      <details className="fold">
+      <summary>If this happens, who gains and who loses</summary>
       <div className="scroll" tabIndex={0}>
         <table>
           <thead><tr><th>Shock</th><th>Today</th>{d.sectors.map((s) => <th key={s}>{NAMES[s] ?? s}</th>)}</tr></thead>
@@ -52,6 +53,7 @@ export function M05Macro({ module }: { module: ModuleOf<"macro"> }) {
         </table>
       </div>
       <p className="small dim">Rule of thumb from −2 (hurts most) to +2 (helps most). Hover a cell for the reason. A row turns active at half the shock size.</p>
+      </details>
     </>
   );
 }

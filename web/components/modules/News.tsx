@@ -4,7 +4,7 @@ import type { CalendarEvent, NewsItem } from "@/lib/types";
 import { TabRow } from "../shell/bits";
 
 const ALL = "All";
-const PAGE = 12;
+const PAGE = 6;
 const DAYS: Record<string, number> = { "1 day": 1, "3 days": 3, "10 days": 10 };
 
 export function matches(item: { title: string; region: string; type: string; source: string }, query: string): boolean {
