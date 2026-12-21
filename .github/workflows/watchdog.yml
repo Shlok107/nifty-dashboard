@@ -1,0 +1,39 @@
+name: Watchdog
+# A second chain that restarts "Publish dashboard" within about 5 minutes if its chain stops.
+# The two chains restart each other; the schedule is a last resort (GitHub fires it rarely).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "3,33 * * * *"
+
+concurrency:
+  group: watchdog
+
+permissions:
+  actions: write
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: wait-4
+      deployment: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Restart the updates if nothing is running or waiting
+        run: |
+          # a healthy chain always has a run in progress (its last job waits for the next update)
+          alive=$(gh run list -w publish.yml -L 5 --json status,updatedAt \
+            --jq '[.[] | select(.status != "completed" or ((now - (.updatedAt | fromdate)) < 180))] | length')
+          echo "active or just finished publish runs: $alive"
+          if [ "$alive" = 0 ]; then
+            echo "::warning::The update chain had stopped; restarting it"
+            for i in 1 2 3; do gh workflow run publish.yml --ref main && break; sleep 20; done
+          fi
+      - name: Start the next check
+        if: ${{ !cancelled() }}
+        run: for i in 1 2 3; do gh workflow run watchdog.yml --ref main && break; sleep 20; done
