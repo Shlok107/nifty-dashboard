@@ -15,12 +15,15 @@ describe("live price", () => {
 
   it("updates the index only when the quote is newer", () => {
     const q = parseQuote(body);
-    const idx = getModule(applyLive(snap, q), "index_stats");
+    const at = Date.parse(q.at);
+    const idx = getModule(applyLive(snap, q, at + 5_000), "index_stats");
     const old = getModule(snap, "index_stats");
     expect(idx.data.ltp).toBe(25591.65);
     expect(idx.meta).toMatchObject({ mode: "live", as_of_ist: q.at });
     expect(idx.data.day.position).toBeCloseTo((25591.65 - 25551.1) / (25761.15 - 25551.1));
-    const stale = applyLive(snap, { ...q, at: "2000-01-01T09:15:00+05:30" });
-    expect(getModule(stale, "index_stats")).toBe(old);
+    const older = applyLive(snap, { ...q, at: "2000-01-01T09:15:00+05:30" }, Date.parse("2000-01-01T09:15:05+05:30"));
+    expect(getModule(older, "index_stats")).toBe(old);
+    expect(applyLive(snap, q, at + 120_000)).toBe(snap); // a frozen feed is ignored
+
   });
 });

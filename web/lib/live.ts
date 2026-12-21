@@ -25,8 +25,12 @@ export async function fetchLive(): Promise<LiveQuote> {
   return parseQuote(await r.json());
 }
 
-/** Puts a newer live price into the index module (header, watchlist and tiles read it). */
-export function applyLive(snap: Snapshot, q: LiveQuote): Snapshot {
+// The feed sometimes freezes for minutes while the market moves; an older quote is not live.
+const MAX_AGE_MS = 90_000;
+
+/** Puts a newer, fresh live price into the index module (header, watchlist and tiles read it). */
+export function applyLive(snap: Snapshot, q: LiveQuote, now = Date.now()): Snapshot {
+  if (now - Date.parse(q.at) > MAX_AGE_MS) return snap;
   return {
     ...snap,
     modules: snap.modules.map((m) => {
